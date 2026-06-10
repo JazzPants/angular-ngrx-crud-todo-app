@@ -1,0 +1,12 @@
+<div class="todo-form-container">
+  <h3>Add New Task</h3>
+  <form (ngSubmit)="submitTodo(todoInput.value); todoInput.value = ''">
+    <input 
+      type="text" 
+      #todoInput 
+      placeholder="What needs to be done?" 
+      required
+    />
+    <button type="submit">Add Todo</button>
+  </form>
+</div>
