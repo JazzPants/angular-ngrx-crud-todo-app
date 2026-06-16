@@ -1,0 +1,28 @@
+<div class="todo-list-container">
+  <h2>My Todo List</h2>
+
+  <ng-container *ngIf="(todos$ | async) as todos; else loading">
+    <p *ngIf="todos.length === 0">No tasks remaining! 🎉</p>
+
+    <ul class="todo-list">
+      <li *ngFor="let todo of todos" [class.completed]="todo.completed">
+        <label>
+          <input 
+            type="checkbox" 
+            [checked]="todo.completed" 
+            (change)="toggleComplete(todo)"
+          />
+          <span>{{ todo.title }}</span>
+        </label>
+
+        <button class="delete-btn" (click)="deleteTodo(todo.id)">
+          Delete
+        </button>
+      </li>
+    </ul>
+  </ng-container>
+
+  <ng-template #loading>
+    <p>Loading tasks...</p>
+  </ng-template>
+</div>
